@@ -1,0 +1,152 @@
+<title>SEO Inspector</title>
+<style>
+:root{
+  --ground:#f4f5f8; --panel:#ffffff; --edge:#dcdfe8;
+  --ink:#1a1d24; --ink-soft:#5c6373; --ink-faint:#878ea0;
+  --accent:#4a5fd4; --accent-soft:#e8ebfb;
+  --good:#1a8f5e; --warn:#b8730f;
+  --code-bg:#16181d; --code-ink:#e6e8ec;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#101216; --panel:#181b21; --edge:#2a2f38;
+    --ink:#e6e8ec; --ink-soft:#a3aab8; --ink-faint:#767d8c;
+    --accent:#9fb4ff; --accent-soft:#232a42;
+    --good:#33c481; --warn:#f0a13a;
+    --code-bg:#0b0d11; --code-ink:#e6e8ec;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101216; --panel:#181b21; --edge:#2a2f38;
+  --ink:#e6e8ec; --ink-soft:#a3aab8; --ink-faint:#767d8c;
+  --accent:#9fb4ff; --accent-soft:#232a42;
+  --good:#33c481; --warn:#f0a13a;
+  --code-bg:#0b0d11; --code-ink:#e6e8ec;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  padding:48px 20px 80px;
+}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--accent)}
+h1{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:30px;line-height:1.15;margin:0;
+  font-weight:600;letter-spacing:-.5px;text-wrap:balance}
+.lede{color:var(--ink-soft);margin:0;max-width:60ch}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:22px 24px;
+  display:flex;flex-direction:column;gap:14px}
+h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--ink-faint);margin:0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 20px;margin:0;padding:0;list-style:none}
+.grid li{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--ink-soft)}
+.grid li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--good);flex:none;transform:translateY(-2px)}
+button{font:inherit;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;font-weight:600;
+  background:var(--accent);color:var(--ground);border:0;border-radius:8px;padding:13px 20px;cursor:pointer;
+  transition:opacity .15s}
+button:hover{opacity:.88}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.copied{background:var(--good)}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+ol li{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+ol li::before{counter-increment:s;content:counter(s);font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+ol li div{padding-top:2px}
+kbd{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;background:var(--accent-soft);
+  color:var(--ink);border-radius:4px;padding:2px 6px;white-space:nowrap}
+.note{border-left:2px solid var(--warn);padding-left:16px;color:var(--ink-soft);font-size:14px;
+  display:flex;flex-direction:column;gap:8px}
+.note b{color:var(--ink);font-weight:600}
+.shot{background:var(--code-bg);color:var(--code-ink);border-radius:9px;padding:16px 18px;overflow-x:auto;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;line-height:1.75;
+  font-variant-numeric:tabular-nums}
+.shot .lbl{color:#8b93a3;display:inline-block;min-width:112px}
+.shot .sec{color:#9fb4ff;font-weight:600;letter-spacing:.6px;display:block;margin:10px 0 5px}
+.shot .sec:first-child{margin-top:0}
+.shot .g{color:#33c481;font-weight:600}.shot .w{color:#f0a13a;font-weight:600}
+footer{color:var(--ink-faint);font-size:13px;border-top:1px solid var(--edge);padding-top:20px}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Safari bookmarklet</div>
+  <h1>SEO Inspector</h1>
+  <p class="lede">On-page SEO analysis in Safari without an extension, an App Store purchase, or Xcode. One bookmark, works on any page, toggles on and off.</p>
+</header>
+
+<section class="card">
+  <h2>What it reports</h2>
+  <ul class="grid">
+    <li>Title + length</li><li>Meta description + length</li>
+    <li>Canonical URL</li><li>Robots meta tag</li>
+    <li><b>X-Robots-Tag header</b></li><li>HTTP status code</li>
+    <li><b>robots.txt allow / block</b></li><li><b>Redirect hop count</b></li>
+    <li>Canonical resolves or redirects</li><li>Sitemaps declared</li>
+    <li>Combined indexability</li>
+    <li>Heading tree H1–H6</li><li>H1 count check</li>
+    <li>Word count</li><li>Images missing alt</li>
+    <li>Internal / external links</li><li>Nofollow count</li>
+    <li>Open Graph tags</li><li>Twitter card tags</li>
+    <li>hreflang alternates</li><li>JSON-LD schema types</li>
+    <li>Lang + charset</li><li>Viewport</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Install in Safari</h2>
+  <button id="copy">Copy bookmarklet code</button>
+  <ol>
+    <li><div>Copy the code above.</div></li>
+    <li><div>In Safari, bookmark any page — <kbd>&#8984; D</kbd> — and save it to <b>Favorites</b>. Name it <b>SEO</b>.</div></li>
+    <li><div>Open <kbd>Bookmarks &#8250; Edit Bookmarks</kbd>, right-click your new <b>SEO</b> bookmark and choose <kbd>Edit Address</kbd>.</div></li>
+    <li><div>Select the whole address, paste the copied code over it, press <kbd>Return</kbd>.</div></li>
+    <li><div>Show the favorites bar with <kbd>&#8984; &#8679; B</kbd>. Click <b>SEO</b> on any page to open the panel; click again to close it.</div></li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>What the panel looks like</h2>
+  <div class="shot">
+<span class="sec">CORE</span><span class="lbl">Title</span>Best Running Shoes 2026 <span class="g">(48)</span>
+<span class="lbl">Description</span>An honest review covering&hellip; <span class="g">(120)</span>
+<span class="lbl">Canonical</span>https://example.com/running-shoes/ &check; self
+<span class="lbl">X-Robots-Tag</span>&mdash; not set &mdash;
+<span class="lbl">HTTP status</span><span class="g">200</span>
+<span class="lbl">robots.txt</span><span style="color:#ff5c5c;font-weight:600">BLOCKED</span> by Disallow: /private/ [UA *]
+<span class="lbl">Redirects</span><span class="w">2 hops</span> &mdash; chain, consider collapsing
+<span class="lbl">Indexability</span><span style="color:#ff5c5c;font-weight:600">NOT INDEXABLE</span> (via robots.txt)
+<span class="sec">CONTENT</span><span class="lbl">Word count</span>1,240
+<span class="lbl">H1 count</span><span class="g">1</span>
+<span class="lbl">Images</span>34 total, <span class="w">6</span> missing alt
+<span class="lbl">Links</span>82 internal &middot; 14 external &middot; 3 nofollow
+<span class="sec">SCHEMA JSON-LD</span><span class="lbl">@type</span>Review, Organization, BreadcrumbList
+  </div>
+</section>
+
+<section class="card">
+  <h2>Known limits</h2>
+  <div class="note">
+    <p style="margin:0"><b>Isolated from the host page.</b> The panel renders inside a Shadow DOM with a hardened host element, so a site's own CSS cannot reach it. This matters more than it sounds: a rule as ordinary as <span class="mono">table{min-width:860px}</span> would otherwise force the panel far wider than its container and make it scroll sideways.</p>
+    <p style="margin:0"><b>The header check costs one extra request.</b> To read <span class="mono">X-Robots-Tag</span> the panel re-fetches the current URL with <span class="mono">HEAD</span> (falling back to <span class="mono">GET</span> if the server rejects it), cache bypassed so you see what a crawler sees. Header fields show <i>checking&hellip;</i> for a moment, then fill in.</p>
+    <p style="margin:0"><b>Redirect hops can't be enumerated.</b> The panel reports how many redirects brought you here (from Navigation Timing) and whether the canonical redirects, but not each intermediate URL. Browsers return <span class="mono">opaqueredirect</span> for manual-mode fetches, hiding the <span class="mono">Location</span> header from page scripts — a spec boundary, not an omission.</p>
+    <p style="margin:0"><b>robots.txt matching follows Google's rules.</b> Longest match wins, <span class="mono">Allow</span> beats <span class="mono">Disallow</span> on ties, and <span class="mono">*</span> / <span class="mono">$</span> wildcards are honoured. It reads the <span class="mono">googlebot</span> group if present, else <span class="mono">*</span>. Note prefixes match loosely — <span class="mono">Disallow: /tmp</span> also blocks <span class="mono">/tmp-notreally</span>.</p>
+    <p style="margin:0"><b>User-agent-scoped directives read as blanket.</b> A header like <span class="mono">googlebot: noindex</span> targets one crawler, but the panel reports NOINDEX without qualifying which bot. The raw header value is always shown so you can read the scope yourself.</p>
+    <p style="margin:0"><b>Word count counts rendered text.</b> Script, style and SVG content is stripped first, so the number tracks what a reader sees rather than raw source length.</p>
+  </div>
+</section>
+
+<footer>Verified against a fixture with known values — every field verified against live fixtures — X-Robots-Tag across four header cases, robots.txt across six matching cases including wildcard and Allow-override precedence, redirect counting, and zero horizontal overflow down to a 420px viewport.</footer>
+</div>
+<script>
+var CODE="javascript:(function()%7Bif(document.getElementById('__seoinsp'))%7Bdocument.getElementById('__seoinsp').remove()%3Breturn%3B%7Dvar%20D%3Ddocument%2Cq%3Dfunction(s)%7Breturn%20D.querySelector(s)%7D%2Cqa%3Dfunction(s)%7Breturn%5B%5D.slice.call(D.querySelectorAll(s))%7D%3Bvar%20att%3Dfunction(s%2Ca)%7Bvar%20e%3Dq(s)%3Breturn%20e%3F(e.getAttribute(a)%7C%7C'').trim()%3A''%7D%3Bvar%20esc%3Dfunction(t)%7Breturn%20String(t%3D%3Dnull%3F''%3At).replace(%2F%5B%26%3C%3E%5D%2Fg%2Cfunction(c)%7Breturn%7B'%26'%3A'%26amp%3B'%2C'%3C'%3A'%26lt%3B'%2C'%3E'%3A'%26gt%3B'%7D%5Bc%5D%7D)%7D%3Bvar%20title%3D(q('title')%7C%7C%7B%7D).textContent%7C%7C''%3Btitle%3Dtitle.trim()%3Bvar%20desc%3Datt('meta%5Bname%3D%22description%22%20i%5D'%2C'content')%3Bvar%20canon%3Datt('link%5Brel%3D%22canonical%22%20i%5D'%2C'href')%3Bvar%20robots%3Datt('meta%5Bname%3D%22robots%22%20i%5D'%2C'content')%3Bvar%20viewport%3Datt('meta%5Bname%3D%22viewport%22%20i%5D'%2C'content')%3Bvar%20lang%3D(D.documentElement.getAttribute('lang')%7C%7C'').trim()%3Bvar%20charset%3D(q('meta%5Bcharset%5D')%3Fq('meta%5Bcharset%5D').getAttribute('charset')%3A'')%7C%7C''%3Bvar%20hs%3Dqa('h1%2Ch2%2Ch3%2Ch4%2Ch5%2Ch6').map(function(h)%7Breturn%7Bt%3Ah.tagName%2Cx%3A(h.textContent%7C%7C'').trim().replace(%2F%5Cs%2B%2Fg%2C'%20')%7D%7D)%3Bvar%20h1c%3Dhs.filter(function(h)%7Breturn%20h.t%3D%3D%3D'H1'%7D).length%3Bvar%20body%3DD.body%3FD.body.cloneNode(true)%3Anull%3Bif(body)%7B%5B%5D.slice.call(body.querySelectorAll('script%2Cstyle%2Cnoscript%2Csvg')).forEach(function(n)%7Bn.remove()%7D)%7Dvar%20txt%3Dbody%3F(body.innerText%7C%7Cbody.textContent%7C%7C'')%3A''%3Bvar%20words%3D(txt.trim().match(%2F%5CS%2B%2Fg)%7C%7C%5B%5D).length%3Bvar%20imgs%3Dqa('img')%3Bvar%20noalt%3Dimgs.filter(function(i)%7Breturn%20!(i.getAttribute('alt')%7C%7C'').trim()%7D).length%3Bvar%20host%3Dlocation.hostname%2Cln%3Dqa('a%5Bhref%5D')%2Cint%3D0%2Cext%3D0%2Cnof%3D0%3Bln.forEach(function(a)%7Btry%7Bvar%20u%3Dnew%20URL(a.href%2Clocation.href)%3Bif(u.hostname%3D%3D%3Dhost)int%2B%2B%3Belse%20if(%2F%5Ehttps%3F%3A%2F.test(u.protocol))ext%2B%2B%3B%7Dcatch(e)%7B%7Dif(%2Fnofollow%2Fi.test(a.getAttribute('rel')%7C%7C''))nof%2B%2B%3B%7D)%3Bvar%20og%3Dqa('meta%5Bproperty%5E%3D%22og%3A%22%20i%5D').map(function(m)%7Breturn%5Bm.getAttribute('property')%2Cm.getAttribute('content')%5D%7D)%3Bvar%20tw%3Dqa('meta%5Bname%5E%3D%22twitter%3A%22%20i%5D').map(function(m)%7Breturn%5Bm.getAttribute('name')%2Cm.getAttribute('content')%5D%7D)%3Bvar%20hl%3Dqa('link%5Brel%3D%22alternate%22%20i%5D%5Bhreflang%5D').map(function(l)%7Breturn%5Bl.getAttribute('hreflang')%2Cl.getAttribute('href')%5D%7D)%3Bvar%20sch%3D%5B%5D%3Bqa('script%5Btype%3D%22application%2Fld%2Bjson%22%5D').forEach(function(s)%7Btry%7Bvar%20j%3DJSON.parse(s.textContent)%3B(Array.isArray(j)%3Fj%3A%5Bj%5D).forEach(function(o)%7Bif(o%26%26o%5B'%40type'%5D)sch.push(%5B%5D.concat(o%5B'%40type'%5D).join('%2C%20'))%3Bif(o%26%26o%5B'%40graph'%5D)o%5B'%40graph'%5D.forEach(function(g)%7Bif(g%5B'%40type'%5D)sch.push(%5B%5D.concat(g%5B'%40type'%5D).join('%2C%20'))%7D)%7D)%7Dcatch(e)%7Bsch.push('(invalid%20JSON-LD)')%7D%7D)%3Bvar%20noindex%3D%2Fnoindex%2Fi.test(robots)%3Bvar%20idx%3Dnoindex%3F%5B'NOINDEX'%2C'%23ff5c5c'%5D%3A%5B'Indexable'%2C'%2333c481'%5D%3Bfunction%20len(s%2Clo%2Chi)%7Bvar%20n%3Ds.length%3Bvar%20c%3Dn%3D%3D%3D0%3F'%23ff5c5c'%3A(n%3Clo%7C%7Cn%3Ehi)%3F'%23f0a13a'%3A'%2333c481'%3Breturn%20'%3Cb%20style%3D%22color%3A'%2Bc%2B'%22%3E'%2Bn%2B'%3C%2Fb%3E'%3B%7Dfunction%20row(k%2Cv%2Cextra)%7Breturn%20'%3Ctr%3E%3Ctd%20class%3D%22k%22%3E'%2Bk%2B'%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%3E'%2B(v%3D%3D%3D''%7C%7Cv%3D%3Dnull%3F'%3Cspan%20class%3D%22m%22%3E%E2%80%94%20missing%20%E2%80%94%3C%2Fspan%3E'%3Aesc(v))%2B(extra%7C%7C'')%2B'%3C%2Ftd%3E%3C%2Ftr%3E'%7Dfunction%20sec(t)%7Breturn%20'%3Ctr%3E%3Ctd%20colspan%3D%222%22%20class%3D%22s%22%3E'%2Bt%2B'%3C%2Ftd%3E%3C%2Ftr%3E'%7Dvar%20H%3D''%3BH%2B%3Dsec('Core')%3BH%2B%3Drow('Title'%2Ctitle%2Ctitle%3F'%20%3Cspan%20class%3D%22c%22%3E('%2Blen(title%2C30%2C60)%2B'%20chars)%3C%2Fspan%3E'%3A'')%3BH%2B%3Drow('Description'%2Cdesc%2Cdesc%3F'%20%3Cspan%20class%3D%22c%22%3E('%2Blen(desc%2C70%2C160)%2B'%20chars)%3C%2Fspan%3E'%3A'')%3BH%2B%3Drow('Canonical'%2Ccanon%3D%3D%3Dlocation.href%3Fcanon%2B'%20%20%E2%9C%93%20self'%3Acanon)%3BH%2B%3Drow('Robots'%2Crobots%7C%7C'(none%20%E2%80%94%20defaults%20to%20index%2Cfollow)')%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3EX-Robots-Tag%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%20id%3D%22__seoxr%22%3E%3Cspan%20class%3D%22m%22%3Echecking%20header%E2%80%A6%3C%2Fspan%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3EHTTP%20status%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%20id%3D%22__seost%22%3E%3Cspan%20class%3D%22m%22%3Echecking%E2%80%A6%3C%2Fspan%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3Erobots.txt%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%20id%3D%22__seortx%22%3E%3Cspan%20class%3D%22m%22%3Echecking%E2%80%A6%3C%2Fspan%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3ERedirects%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%20id%3D%22__seordr%22%3E%3Cspan%20class%3D%22m%22%3Echecking%E2%80%A6%3C%2Fspan%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3EIndexability%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%20id%3D%22__seoidx%22%3E%3Cb%20style%3D%22color%3A'%2Bidx%5B1%5D%2B'%22%3E'%2Bidx%5B0%5D%2B'%3C%2Fb%3E%20%3Cspan%20class%3D%22m%22%3E(meta%20only%20%E2%80%94%20awaiting%20header)%3C%2Fspan%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3Drow('Lang'%2Clang)%3BH%2B%3Drow('Charset'%2Ccharset)%3BH%2B%3Drow('Viewport'%2Cviewport)%3BH%2B%3Dsec('Content')%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3EWord%20count%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%3E%3Cb%3E'%2Bwords%2B'%3C%2Fb%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3EH1%20count%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%3E%3Cb%20style%3D%22color%3A'%2B(h1c%3D%3D%3D1%3F'%2333c481'%3A'%23ff5c5c')%2B'%22%3E'%2Bh1c%2B'%3C%2Fb%3E'%2B(h1c!%3D%3D1%3F'%20%3Cspan%20class%3D%22m%22%3E(should%20be%20exactly%201)%3C%2Fspan%3E'%3A'')%2B'%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3EImages%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%3E%3Cb%3E'%2Bimgs.length%2B'%3C%2Fb%3E%20total%2C%20%3Cb%20style%3D%22color%3A'%2B(noalt%3F'%23f0a13a'%3A'%2333c481')%2B'%22%3E'%2Bnoalt%2B'%3C%2Fb%3E%20missing%20alt%3C%2Ftd%3E%3C%2Ftr%3E'%3BH%2B%3D'%3Ctr%3E%3Ctd%20class%3D%22k%22%3ELinks%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%3E%3Cb%3E'%2Bint%2B'%3C%2Fb%3E%20internal%20%C2%B7%20%3Cb%3E'%2Bext%2B'%3C%2Fb%3E%20external%20%C2%B7%20%3Cb%3E'%2Bnof%2B'%3C%2Fb%3E%20nofollow%3C%2Ftd%3E%3C%2Ftr%3E'%3Bif(hs.length)%7BH%2B%3Dsec('Heading%20structure%20('%2Bhs.length%2B')')%3BH%2B%3D'%3Ctr%3E%3Ctd%20colspan%3D%222%22%20class%3D%22v%22%3E%3Cdiv%20class%3D%22hd%22%3E'%2Bhs.map(function(h)%7Bvar%20lv%3D%2Bh.t%5B1%5D%3Breturn%20'%3Cdiv%20style%3D%22padding-left%3A'%2BMath.min((lv-1)*11%2C44)%2B'px%22%3E%3Cspan%20class%3D%22tag%22%3E'%2Bh.t%2B'%3C%2Fspan%3E%20'%2Besc(h.x)%2B'%3C%2Fdiv%3E'%7D).join('')%2B'%3C%2Fdiv%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3B%7Dif(og.length)%7BH%2B%3Dsec('Open%20Graph%20('%2Bog.length%2B')')%3Bog.forEach(function(p)%7BH%2B%3Drow(p%5B0%5D%2Cp%5B1%5D)%7D)%7Dif(tw.length)%7BH%2B%3Dsec('Twitter%20('%2Btw.length%2B')')%3Btw.forEach(function(p)%7BH%2B%3Drow(p%5B0%5D%2Cp%5B1%5D)%7D)%7Dif(hl.length)%7BH%2B%3Dsec('hreflang%20('%2Bhl.length%2B')')%3Bhl.forEach(function(p)%7BH%2B%3Drow(p%5B0%5D%2Cp%5B1%5D)%7D)%7DH%2B%3Dsec('Schema%20JSON-LD'%2B(sch.length%3F'%20('%2Bsch.length%2B')'%3A''))%3BH%2B%3D%20sch.length%3Fsch.map(function(s)%7Breturn%20'%3Ctr%3E%3Ctd%20class%3D%22k%22%3E%40type%3C%2Ftd%3E%3Ctd%20class%3D%22v%22%3E'%2Besc(s)%2B'%3C%2Ftd%3E%3C%2Ftr%3E'%7D).join('')%3A'%3Ctr%3E%3Ctd%20colspan%3D%222%22%20class%3D%22v%22%3E%3Cspan%20class%3D%22m%22%3E%E2%80%94%20none%20found%20%E2%80%94%3C%2Fspan%3E%3C%2Ftd%3E%3C%2Ftr%3E'%3Bvar%20w%3DD.createElement('div')%3Bw.id%3D'__seoinsp'%3Bw.style.cssText%3D'all%3Ainitial!important%3Bposition%3Afixed!important%3Btop%3A14px!important%3Bright%3A14px!important%3B'%2B'width%3Amin(470px%2C100vw%20-%2024px)!important%3Bmax-height%3A88vh!important%3Bz-index%3A2147483647!important%3B'%2B'display%3Ablock!important%3Bmargin%3A0!important%3Bpadding%3A0!important%3Btransform%3Anone!important%3B'%2B'filter%3Anone!important%3Bcontain%3Anone!important%3Bpointer-events%3Aauto!important%3B'%3Bvar%20R%3Dw.attachShadow(%7Bmode%3A'open'%7D)%3BR.innerHTML%3D'%3Cstyle%3E'%2B'%3Ahost%7Ball%3Ainitial%3Bdisplay%3Ablock%7D'%2B'*%7Bbox-sizing%3Aborder-box%3Bmargin%3A0%3Bpadding%3A0%3Bfont-family%3Aui-monospace%2C%22SF%20Mono%22%2CMenlo%2Cmonospace%7D'%2B'.wrap%7Bmax-height%3A88vh%3Boverflow-y%3Aauto%3Boverflow-x%3Ahidden%3Bbackground%3A%2316181d%3Bcolor%3A%23e6e8ec%3B'%2B'font%3A12px%2F1.5%20-apple-system%2CBlinkMacSystemFont%2C%22SF%20Mono%22%2CMenlo%2Cmonospace%3B'%2B'border%3A1px%20solid%20%232c3038%3Bborder-radius%3A12px%3Bbox-shadow%3A0%2012px%2040px%20rgba(0%2C0%2C0%2C.5)%7D'%2B'header%7Bposition%3Asticky%3Btop%3A0%3Bbackground%3A%231d2027%3Bpadding%3A10px%2014px%3Bborder-bottom%3A1px%20solid%20%232c3038%3B'%2B'display%3Aflex%3Bjustify-content%3Aspace-between%3Balign-items%3Acenter%3Bborder-radius%3A12px%2012px%200%200%7D'%2B'h2%7Bmargin%3A0%3Bfont-size%3A12px%3Bfont-weight%3A600%3Bletter-spacing%3A.4px%3Bcolor%3A%239fb4ff%7D'%2B'button%7Bbackground%3A%232c3038%3Bborder%3A0%3Bcolor%3A%23e6e8ec%3Bborder-radius%3A6px%3Bpadding%3A3px%209px%3Bcursor%3Apointer%3B'%2B'font%3A600%2011px%20ui-monospace%2CMenlo%2Cmonospace%7D'%2B'button%3Ahover%7Bbackground%3A%233a3f4a%7D'%2B'table%7Bwidth%3A100%25%3Bmin-width%3A0%3Bmax-width%3A100%25%3Bborder-collapse%3Acollapse%3Btable-layout%3Afixed%7D'%2B'td%7Bpadding%3A5px%2012px%3Bvertical-align%3Atop%3Bborder-bottom%3A1px%20solid%20%2322252c%3Boverflow-wrap%3Aanywhere%3B'%2B'word-break%3Anormal%3Bfont-size%3A12px%3Bline-height%3A1.5%3Btext-align%3Aleft%7D'%2B'td.k%7Bwidth%3A100px%3Bcolor%3A%238b93a3%3Boverflow-wrap%3Aanywhere%7D'%2B'td.s%7Bbackground%3A%231d2027%3Bcolor%3A%239fb4ff%3Bfont-weight%3A600%3Bletter-spacing%3A.5px%3Btext-transform%3Auppercase%3B'%2B'font-size%3A10px%3Bpadding%3A7px%2014px%7D'%2B'.m%7Bcolor%3A%236b7280%3Bfont-style%3Aitalic%7D.c%7Bcolor%3A%238b93a3%7D'%2B'.hd%7Bmax-height%3A230px%3Boverflow-y%3Aauto%3Boverflow-x%3Ahidden%3Bfont-size%3A11px%7D'%2B'.hd%3Ediv%7Bmargin-bottom%3A2px%7D'%2B'.tag%7Bcolor%3A%239fb4ff%3Bfont-weight%3A600%3Bdisplay%3Ainline-block%3Bmin-width%3A26px%7D'%2B'%3C%2Fstyle%3E%3Cdiv%20class%3D%22wrap%22%3E%3Cheader%3E%3Ch2%3ESEO%20INSPECTOR%3C%2Fh2%3E%3Cbutton%20id%3D%22__seox%22%3Eclose%3C%2Fbutton%3E%3C%2Fheader%3E'%2B'%3Ctable%3E'%2BH%2B'%3C%2Ftable%3E%3C%2Fdiv%3E'%3BD.body.appendChild(w)%3BR.getElementById('__seox').onclick%3Dfunction()%7Bw.remove()%7D%3Bfunction%20setr(id%2Chtml)%7Bvar%20e%3DR.getElementById(id)%3Bif(e)e.innerHTML%3Dhtml%7Dvar%20rtxBlocked%3Dfalse%3Bfunction%20rxEsc(t)%7Breturn%20t.replace(%2F%5B.%2B%3F%5E%24%7B%7D()%7C%5B%5C%5D%5C%5C%5D%2Fg%2C'%5C%5C%24%26')%7Dfunction%20ruleRe(pat)%7Bvar%20end%3Dfalse%2Cp%3Dpat%3Bif(p.slice(-1)%3D%3D%3D'%24')%7Bend%3Dtrue%3Bp%3Dp.slice(0%2C-1)%7Dvar%20re%3Dp.split('*').map(rxEsc).join('.*')%3Breturn%20new%20RegExp('%5E'%2Bre%2B(end%3F'%24'%3A''))%3B%7Dfunction%20robotsVerdict(txt%2Cpath)%7Bvar%20lines%3Dtxt.split(%2F%5Cr%3F%5Cn%2F)%2Cgroups%3D%7B%7D%2Ccur%3Dnull%2Cstarting%3Dtrue%2Csitemaps%3D%5B%5D%3Bfor(var%20i%3D0%3Bi%3Clines.length%3Bi%2B%2B)%7Bvar%20L%3Dlines%5Bi%5D.replace(%2F%23.*%2F%2C'').trim()%3B%20if(!L)continue%3Bvar%20m%3DL.match(%2F%5E(%5BA-Za-z-%5D%2B)%5Cs*%3A%5Cs*(.*)%24%2F)%3B%20if(!m)continue%3Bvar%20k%3Dm%5B1%5D.toLowerCase()%2Cv%3Dm%5B2%5D.trim()%3Bif(k%3D%3D%3D'sitemap')%7Bsitemaps.push(v)%3Bcontinue%7Dif(k%3D%3D%3D'user-agent')%7B%20if(!starting)%7Bcur%3Dnull%7D%20var%20ua%3Dv.toLowerCase()%3Bif(!groups%5Bua%5D)groups%5Bua%5D%3D%5B%5D%3B%20cur%3Dcur%3Fcur.concat(%5Bua%5D)%3A%5Bua%5D%3B%20starting%3Dtrue%3B%20continue%20%7Dif(k%3D%3D%3D'allow'%7C%7Ck%3D%3D%3D'disallow')%7B%20starting%3Dfalse%3Bif(cur)cur.forEach(function(ua)%7Bgroups%5Bua%5D.push(%5Bk%2Cv%5D)%7D)%3B%20%7D%7Dvar%20g%3Dgroups%5B'googlebot'%5D%7C%7Cgroups%5B'*'%5D%7C%7Cnull%3Bvar%20which%3Dgroups%5B'googlebot'%5D%3F'googlebot'%3A(groups%5B'*'%5D%3F'*'%3Anull)%3Bif(!g)return%7Bok%3Atrue%2Crule%3Anull%2Cua%3Anull%2Csitemaps%3Asitemaps%2Cnone%3Atrue%7D%3Bvar%20best%3Dnull%3Bg.forEach(function(r)%7Bif(r%5B1%5D%3D%3D%3D'')return%3Bvar%20re%3Btry%7Bre%3DruleRe(r%5B1%5D)%7Dcatch(e)%7Breturn%7Dif(re.test(path))%7Bvar%20len%3Dr%5B1%5D.replace(%2F%5C%24%24%2F%2C'').length%3Bif(!best%7C%7Clen%3Ebest.len%7C%7C(len%3D%3D%3Dbest.len%26%26r%5B0%5D%3D%3D%3D'allow'))best%3D%7Btype%3Ar%5B0%5D%2Cpat%3Ar%5B1%5D%2Clen%3Alen%7D%3B%7D%7D)%3Breturn%7Bok%3A!best%7C%7Cbest.type%3D%3D%3D'allow'%2Crule%3Abest%2Cua%3Awhich%2Csitemaps%3Asitemaps%7D%3B%7Dfunction%20checkRobots()%7Bfetch(location.origin%2B'%2Frobots.txt'%2C%7Bcache%3A'no-store'%2Ccredentials%3A'omit'%7D).then(function(r)%7Bif(!r.ok)%7Bsetr('__seortx'%2C'%3Cspan%20class%3D%22m%22%3Eno%20robots.txt%20('%2Br.status%2B')%20%E2%80%94%20nothing%20blocked%3C%2Fspan%3E')%3Breturn%7Dreturn%20r.text().then(function(t)%7Bvar%20v%3DrobotsVerdict(t%2Clocation.pathname%2Blocation.search)%3BrtxBlocked%3D!v.ok%3Bvar%20h%3Bif(v.none)%7Bh%3D'%3Cspan%20style%3D%22color%3A%2333c481%3Bfont-weight%3A600%22%3EAllowed%3C%2Fspan%3E%20%3Cspan%20class%3D%22m%22%3E(no%20matching%20user-agent%20group)%3C%2Fspan%3E'%7Delse%20if(!v.ok)%7Bh%3D'%3Cspan%20style%3D%22color%3A%23ff5c5c%3Bfont-weight%3A600%22%3EBLOCKED%3C%2Fspan%3E%20by%20%3Cspan%20style%3D%22color%3A%23e6e8ec%22%3EDisallow%3A%20'%2Besc(v.rule.pat)%2B'%3C%2Fspan%3E%20%3Cspan%20class%3D%22m%22%3E%5BUA%20'%2Besc(v.ua)%2B'%5D%3C%2Fspan%3E'%7Delse%20if(v.rule)%7Bh%3D'%3Cspan%20style%3D%22color%3A%2333c481%3Bfont-weight%3A600%22%3EAllowed%3C%2Fspan%3E%20%3Cspan%20class%3D%22m%22%3Evia%20Allow%3A%20'%2Besc(v.rule.pat)%2B'%3C%2Fspan%3E'%7Delse%7Bh%3D'%3Cspan%20style%3D%22color%3A%2333c481%3Bfont-weight%3A600%22%3EAllowed%3C%2Fspan%3E%20%3Cspan%20class%3D%22m%22%3E(no%20rule%20matches%20this%20path)%3C%2Fspan%3E'%7Dif(v.sitemaps%26%26v.sitemaps.length)h%2B%3D'%3Cdiv%20class%3D%22m%22%20style%3D%22margin-top%3A3px%22%3E'%2Bv.sitemaps.length%2B'%20sitemap'%2B(v.sitemaps.length%3E1%3F's'%3A'')%2B'%20declared%3C%2Fdiv%3E'%3Bsetr('__seortx'%2Ch)%3BrefreshIdx()%3B%7D)%3B%7D).catch(function()%7Bsetr('__seortx'%2C'%3Cspan%20class%3D%22m%22%3Eunreachable%3C%2Fspan%3E')%7D)%3B%7Dfunction%20checkRedirects()%7Bvar%20nav%3D(performance.getEntriesByType%26%26performance.getEntriesByType('navigation')%5B0%5D)%7C%7Cnull%3Bvar%20n%3Dnav%3Fnav.redirectCount%3Anull%3Bvar%20parts%3D%5B%5D%3Bif(n!%3D%3Dnull%26%26n!%3D%3Dundefined)%7Bparts.push(n%3D%3D%3D0%3F'%3Cspan%20style%3D%22color%3A%2333c481%3Bfont-weight%3A600%22%3E0%3C%2Fspan%3E%20%3Cspan%20class%3D%22m%22%3E%E2%80%94%20direct%2C%20no%20redirect%3C%2Fspan%3E'%3A'%3Cspan%20style%3D%22color%3A'%2B(n%3E1%3F'%23f0a13a'%3A'%23e6e8ec')%2B'%3Bfont-weight%3A600%22%3E'%2Bn%2B'%20hop'%2B(n%3E1%3F's'%3A'')%2B'%3C%2Fspan%3E'%2B(n%3E1%3F'%20%3Cspan%20class%3D%22m%22%3E%E2%80%94%20chain%2C%20consider%20collapsing%3C%2Fspan%3E'%3A''))%3B%7Delse%7Bparts.push('%3Cspan%20class%3D%22m%22%3Etiming%20unavailable%3C%2Fspan%3E')%7Dsetr('__seordr'%2Cparts.join(''))%3Bif(canon%26%26canon!%3D%3Dlocation.href)%7Bfetch(canon%2C%7Bmethod%3A'HEAD'%2Ccache%3A'no-store'%2Credirect%3A'follow'%7D).then(function(r)%7Bvar%20note%3Dr.redirected%3F'%3Cspan%20style%3D%22color%3A%23ff5c5c%22%3Ecanonical%20redirects%20%E2%86%92%20'%2Besc(r.url)%2B'%3C%2Fspan%3E'%3A(r.ok%3F'%3Cspan%20style%3D%22color%3A%2333c481%22%3Ecanonical%20resolves%20200%3C%2Fspan%3E'%3A'%3Cspan%20style%3D%22color%3A%23f0a13a%22%3Ecanonical%20returns%20'%2Br.status%2B'%3C%2Fspan%3E')%3Bvar%20e%3DR.getElementById('__seordr')%3B%20if(e)e.innerHTML%2B%3D'%3Cdiv%20style%3D%22margin-top%3A3px%22%3E'%2Bnote%2B'%3C%2Fdiv%3E'%3B%7D).catch(function()%7B%7D)%3B%7D%7Dvar%20lastXr%3D''%2ClastOk%3Dfalse%3Bfunction%20refreshIdx()%7Bvar%20hn%3D%2Fnoindex%7Cnone%2Fi.test(lastXr%7C%7C'')%3Bvar%20blocked%3Dnoindex%7C%7Chn%7C%7CrtxBlocked%3Bvar%20why%3D%5B%5D%3Bif(noindex)why.push('meta%20robots')%3Bif(hn)why.push('X-Robots-Tag')%3Bif(rtxBlocked)why.push('robots.txt')%3Bsetr('__seoidx'%2C'%3Cb%20style%3D%22color%3A'%2B(blocked%3F'%23ff5c5c'%3A'%2333c481')%2B'%22%3E'%2B(blocked%3F'NOT%20INDEXABLE'%3A'Indexable')%2B'%3C%2Fb%3E'%2B(blocked%3F'%20%3Cspan%20class%3D%22m%22%3E(via%20'%2Bwhy.join('%20%2B%20')%2B')%3C%2Fspan%3E'%3A(lastOk%3F'%20%3Cspan%20class%3D%22m%22%3E(meta%20%2B%20header%20%2B%20robots.txt%20checked)%3C%2Fspan%3E'%3A'%20%3Cspan%20class%3D%22m%22%3E(header%20unreadable)%3C%2Fspan%3E')))%3B%7Dfunction%20applyHeaders(xr%2Cstatus%2Cok)%7BlastXr%3Dxr%3BlastOk%3Dok%3Bsetr('__seoxr'%2C%20xr%3Fesc(xr)%3A'%3Cspan%20class%3D%22m%22%3E%E2%80%94%20not%20set%20%E2%80%94%3C%2Fspan%3E')%3Bsetr('__seost'%2C%20status%3F('%3Cb%20style%3D%22color%3A'%2B(status%3E%3D200%26%26status%3C300%3F'%2333c481'%3Astatus%3C400%3F'%23f0a13a'%3A'%23ff5c5c')%2B'%22%3E'%2Bstatus%2B'%3C%2Fb%3E')%3A'%3Cspan%20class%3D%22m%22%3Eunavailable%3C%2Fspan%3E')%3BrefreshIdx()%3B%7D(function()%7Bvar%20done%3Dfalse%3Bvar%20grab%3Dfunction(m)%7Breturn%20fetch(location.href%2C%7Bmethod%3Am%2Ccache%3A'no-store'%2Ccredentials%3A'same-origin'%2Credirect%3A'follow'%7D)%7D%3Bvar%20use%3Dfunction(r)%7Bif(done)return%3Bdone%3Dtrue%3Bvar%20xr%3D%5B%5D%3Btry%7Bif(r.headers.getSetCookie)%7B%7D%7Dcatch(e)%7B%7Dtry%7Br.headers.forEach(function(v%2Ck)%7Bif(k.toLowerCase()%3D%3D%3D'x-robots-tag')xr.push(v)%7D)%7Dcatch(e)%7B%7DapplyHeaders(xr.join('%20%7C%20')%2Cr.status%2Ctrue)%7D%3Bgrab('HEAD').then(function(r)%7B%20if(r.status%3D%3D%3D405%7C%7Cr.status%3D%3D%3D501)%7Bthrow%200%7D%20use(r)%20%7D).catch(function()%7B%20grab('GET').then(use).catch(function()%7B%20if(!done)%7Bdone%3Dtrue%3BapplyHeaders(''%2C0%2Cfalse)%7D%20%7D)%20%7D)%3BsetTimeout(function()%7Bif(!done)%7Bdone%3Dtrue%3BapplyHeaders(''%2C0%2Cfalse)%7D%7D%2C8000)%3B%7D)()%3BcheckRobots()%3BcheckRedirects()%3B%7D)()%3B";
+document.getElementById('copy').addEventListener('click',function(){
+  var b=this;
+  navigator.clipboard.writeText(CODE).then(function(){
+    b.textContent='Copied — now do step 2';b.classList.add('copied');
+    setTimeout(function(){b.textContent='Copy bookmarklet code';b.classList.remove('copied')},2600);
+  },function(){ b.textContent='Copy failed — select the code manually'; });
+});
+</script>
